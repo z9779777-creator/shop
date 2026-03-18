@@ -1,146 +1,190 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Продажа вещей</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      margin: 0;
-      padding: 20px;
-    }
+<meta charset="UTF-8">
+<title>Free Fire Магазин</title>
 
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+}
 
-    /* Поле поиска */
-    #searchInput {
-      display: block;
-      margin: 0 auto 30px auto;
-      padding: 10px;
-      width: 300px;
-      border-radius: 10px;
-      border: none;
-      font-size: 16px;
-    }
+h1 {
+  text-align: center;
+  padding: 20px;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
+h2 {
+  margin-left: 20px;
+}
 
-    .card {
-      background: #1e293b;
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 0 10px rgba(0,0,0,0.5);
-      transition: 0.3s;
-    }
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
 
-    .card:hover {
-      transform: scale(1.05);
-    }
+.card {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
 
-    .card img {
-      width: 100%;
-      max-height: 300px;
-      object-fit: contain;
-      border: 2px solid #ccc; /* рамка */
-      border-radius: 10px;
-      background: white;
-    }
+.card:hover {
+  transform: scale(1.05);
+}
 
-    .info {
-      padding: 15px;
-    }
+.card img {
+  width: 80px;
+  margin-bottom: 10px;
+}
 
-    .desc {
-      white-space: pre-line; /* сохраняет переносы строк */
-      font-size: 14px;
-      line-height: 1.5;
-      color: #f1f5f9;
-    }
+.price {
+  margin-top: 5px;
+}
 
-    .price {
-      font-size: 20px;
-      color: #22c55e;
-      margin: 10px 0;
-    }
+.btn {
+  margin-top: 10px;
+  display: inline-block;
+  padding: 8px 12px;
+  background: #22c55e;
+  color: black;
+  border-radius: 8px;
+  text-decoration: none;
+}
+</style>
 
-    .tg {
-      display: block;
-      text-align: center;
-      padding: 10px;
-      background: #3b82f6;
-      border-radius: 10px;
-      text-decoration: none;
-      color: white;
-      margin-top: 10px;
-      transition: 0.2s;
-    }
-
-    .tg:hover {
-      background: #2563eb;
-    }
-  </style>
 </head>
 <body>
 
-<h1>🛒 telefonlar</h1>
+<h1>💎 FREE FIRE МАГАЗИН 💎</h1>
 
-<!-- Поле поиска -->
-<input type="text" id="searchInput" placeholder="Поиск товара...">
+<h2>💎 Алмазы</h2>
+<div class="container">
 
-<div class="grid" id="productGrid">
+<script>
+const items = [
+["100+5 / 180", "11 000"],
+["210 / 285", "22 000"],
+["326 / 559", "33 000"],
+["431 / 664", "45 000"],
+["546 / 936", "55 000"],
+["651 / 1041", "67 000"],
+["872 / 1262", "87 000"],
+["1113 / 1980", "111 000"],
+["1439 / 2306", "145 000"],
+["1659 / 2528", "167 000"],
+["2398 / 4033", "230 000"],
+["3511 / 5146", "340 000"],
+["4796 / 6431", "444 000"],
+["6160 / 10360", "530 000"],
+["7273", "650 000"],
+["8558", "770 000"],
+["12320 / 16520", "1 167 000"],
+["18480", "1 670 000"],
+["24640", "2 333 000"]
+];
 
-  <div class="card">
-    <img src="айпон.jpg" alt="">
-    <div class="info">
-      <h3>iPhone 12 Pro</h3>
-      <p class="desc">
-Каропка бар
-Айбы айклоуд тускен
-Ёмкость 79%
-Ашылмаган
-128 Гб
-Цена: 1.400.000 сум
-Птеты 1,200 000
-      </p>
-      <div class="price">1 400 000 сум</div>
-      <a class="tg" href="https://t.me/orinbaevi209?text=Хочу купить iPhone 12 Pro">
-        Написать в Telegram
-      </a>
-    </div>
-  </div>
-
-
-  
+document.write(items.map(i => `
+<div class="card">
+<img src="алмаз.webp">
+<h3>${i[0]} 💎</h3>
+<div class="price">${i[1]} сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+`).join(""));
+</script>
 
 </div>
 
-<script>
-  const searchInput = document.getElementById('searchInput');
-  const productGrid = document.getElementById('productGrid');
+<h2>🎟 EVO Пропуск</h2>
+<div class="container">
 
-  searchInput.addEventListener('input', function() {
-    const filter = this.value.toLowerCase();
-    const cards = productGrid.getElementsByClassName('card');
+<div class="card">
+<img src="Evo Access 30D.png">
+<h3>3 күн</h3>
+<div class="price">7 800 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
 
-    Array.from(cards).forEach(card => {
-      const title = card.querySelector('h3').textContent.toLowerCase();
-      if (title.includes(filter)) {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  });
-</script>
+<div class="card">
+<img src="Evo Access 30D.png">
+<h3>7 күн</h3>
+<div class="price">12 000 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+<div class="card">
+<img src="Evo Access 30D.png">
+<h3>30 күн</h3>
+<div class="price">32 777 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+</div>
+
+<h2>🥵 Ваучеры</h2>
+<div class="container">
+
+<div class="card">
+<img src="ваучер.webp">
+<h3>Айлық (2600💎)</h3>
+<div class="price">89 000 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+<div class="card">
+<img src="ваучер.webp">
+<h3>Апталық (450💎)</h3>
+<div class="price">18 000 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+<div class="card">
+<img src="ваучер.webp">
+<h3>Lite (90💎)</h3>
+<div class="price">6 500 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+</div>
+
+<h2>👑 LVL UP PASS</h2>
+<div class="container">
+
+<div class="card">
+<img src="images.jpg">
+<h3>1270💎 (с входом)</h3>
+<div class="price">50 000 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+<div class="card">
+<img src="images.jpg">
+<h3>1270💎 (ID)</h3>
+<div class="price">57 000 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+</div>
+
+<h2>🦋 Новичок пакет</h2>
+<div class="container">
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">
+<h3>Пакет новичков</h3>
+<div class="price">5 500 сум</div>
+<a href="https://t.me/hns_player" class="btn">Купить</a>
+</div>
+
+</div>
 
 </body>
 </html>
